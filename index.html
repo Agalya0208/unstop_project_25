@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unstop Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ===== LOGIN SECTION ===== -->
+  <section id="login-section">
+    <div class="login-wrapper">
+      <div class="illustration">
+        <img src="illustration.png" alt="Login Illustration">
+      </div>
+
+      <div class="login-container">
+        <h2>Welcome to <span class="brand">Unstop</span></h2>
+
+        <!-- Social Buttons -->
+        <button class="social-btn google">
+          <img src="google.png" alt="Google Logo"> Login with Google
+        </button>
+        <button class="social-btn facebook">
+          <img src="facebook.png" alt="Facebook LOGO"> Login with Facebook
+        </button>
+
+        <div class="divider">OR</div>
+
+        <form id="loginForm" class="form">
+          <div class="form-group">
+            <img src="account_circle.png" alt="Account">
+            <input type="text" id="username" placeholder="User name" required>
+          </div>
+          <div class="form-group">
+            <img src="mail.png" alt="mail">
+            <input type="email" id="email" placeholder="Email" required>
+          </div>
+          <div class="form-group">
+            <img src="key.png" alt="Password">
+            <input type="password" id="password" placeholder="Password" required>
+            <img src="visibility.png" alt="Visibility">
+          </div>
+
+          <div class="form-options">
+            <label><input type="checkbox" id="rememberMe"> Remember me</label>
+            <a href="#">Forgot Password?</a>
+          </div>
+
+          <p id="errorMsg" class="error"></p>
+
+          <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <p class="register">Don’t have an account? <a href="#">Register</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD SECTION ===== -->
+  <section id="dashboard-section" style="display:none;">
+    <div class="home-wrapper">
+      <h2>Welcome to <span class="brand">Unstop</span></h2>
+
+      <div class="profile-card">
+        <img src="frame.png" alt="User Profile" class="profile-img">
+        <h3 id="userName">User</h3>
+        <p id="userEmail">example@gmail.com</p>
+        <p id="userGender">Female</p>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const loginSection = document.getElementById('login-section');
+    const dashboardSection = document.getElementById('dashboard-section');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Check if user is already logged in
+    const userData = JSON.parse(localStorage.getItem("user"));
+    if (userData) {
+      loginSection.style.display = "none";
+      dashboardSection.style.display = "block";
+      document.getElementById("userName").textContent = userData.username || "User";
+      document.getElementById("userEmail").textContent = userData.email || "example@gmail.com";
+      document.getElementById("userGender").textContent = userData.gender || "Female";
+    }
+
+    // Handle login form submission
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value;
+      const email = document.getElementById("email").value;
+      const gender = "Female"; // default for now
+      // Save user info to localStorage
+      const user = { username, email, gender };
+      localStorage.setItem("user", JSON.stringify(user));
+
+      loginSection.style.display = "none";
+      dashboardSection.style.display = "block";
+
+      document.getElementById("userName").textContent = username;
+      document.getElementById("userEmail").textContent = email;
+      document.getElementById("userGender").textContent = gender;
+    });
+
+    // Logout functionality
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("user");
+      dashboardSection.style.display = "none";
+      loginSection.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
